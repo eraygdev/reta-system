@@ -125,7 +125,7 @@ func runPlatformClean(deps Deps) error {
 	fmt.Fprintln(deps.Stdout, "")
 	if freedKB > 0 && totalKB > 0 {
 		pct := (float64(freedKB) / float64(totalKB)) * PercentMultiplier
-		fmt.Fprintf(deps.Stdout, "    • Disk Space Freed : %s%.1f MB%s (%.2f%%)\n\n", palette.Green, float64(freedKB)/bytesPerMB, palette.Reset, pct)
+		fmt.Fprintf(deps.Stdout, "    • Disk Space Freed : %s%.1f MB%s (%.2f%%)\n\n", palette.Green, float64(freedKB)/bytesPerKB, palette.Reset, pct)
 	} else {
 		fmt.Fprint(deps.Stdout, "    • Disk Space Freed : 0 B (No net change)\n\n")
 	}

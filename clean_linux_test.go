@@ -17,7 +17,7 @@ func TestLinuxSystemStats(t *testing.T) {
 	}
 
 	usedMB, freeMB, availMB, swapUsedMB := LinuxMemStats()
-	if availMB <= 0 || usedMB < 0 || freeMB < 0 || swapUsedMB < 0 {
-		t.Fatalf("unexpected LinuxMemStats: used=%d free=%d avail=%d swap=%d", usedMB, freeMB, availMB, swapUsedMB)
+	if availMB < 64 || usedMB < 0 || freeMB < 0 || swapUsedMB < 0 {
+		t.Fatalf("unexpected LinuxMemStats (expected MiB): used=%d free=%d avail=%d swap=%d", usedMB, freeMB, availMB, swapUsedMB)
 	}
 }

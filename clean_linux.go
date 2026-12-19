@@ -60,10 +60,10 @@ func LinuxMemStats() (usedMB, freeMB, availMB, swapUsedMB int64) {
 	availKB := vals["MemAvailable"]
 	swapTotal := vals["SwapTotal"]
 	swapFree := vals["SwapFree"]
-	usedMB = (totalKB - availKB) / bytesPerMB
-	freeMB = freeKB / bytesPerMB
-	availMB = availKB / bytesPerMB
-	swapUsedMB = (swapTotal - swapFree) / bytesPerMB
+	usedMB = (totalKB - availKB) / bytesPerKB
+	freeMB = freeKB / bytesPerKB
+	availMB = availKB / bytesPerKB
+	swapUsedMB = (swapTotal - swapFree) / bytesPerKB
 	return
 }
 
@@ -307,10 +307,10 @@ func printSummaryBox(freedKB, totalKB, ramFreedMB int64, deps Deps) {
 
 	if freedKB > 0 {
 		var freedStr string
-		if freedKB > kbPerGB {
+		if freedKB >= kbPerGB {
 			freedStr = fmt.Sprintf("%.2f GB", float64(freedKB)/kbPerGB)
-		} else if freedKB > bytesPerMB {
-			freedStr = fmt.Sprintf("%.1f MB", float64(freedKB)/bytesPerMB)
+		} else if freedKB >= bytesPerKB {
+			freedStr = fmt.Sprintf("%.1f MB", float64(freedKB)/bytesPerKB)
 		} else {
 			freedStr = fmt.Sprintf("%d KB", freedKB)
 		}

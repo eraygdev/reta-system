@@ -38,7 +38,7 @@ func (e *ExitError) Error() string {
 	if e.Err != nil {
 		return e.Err.Error()
 	}
-	return fmt.Sprintf("exit code %d", e.Code)
+	return ""
 }
 
 // ExitCode returns the numeric code.
