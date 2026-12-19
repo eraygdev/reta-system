@@ -38,10 +38,8 @@ func main() {
 	case "--version", "-v":
 		fmt.Println(version)
 		os.Exit(0)
-	case "port":
-		handleExit(libsystem.RunPort(rest))
-	case "clean":
-		handleExit(libsystem.RunClean(rest))
+	case "port", "clean":
+		handleExit(libsystem.Execute(libsystem.ExecuteRequest{Subcommand: cmdName, Args: rest}, libsystem.Deps{}))
 	default:
 		fmt.Fprintf(os.Stderr, "Error: unknown command '%s'\n", cmdName)
 		fmt.Fprintln(os.Stderr, "Try: reta-system help")
