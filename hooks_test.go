@@ -5,6 +5,7 @@ import (
 	"net"
 	"strconv"
 	"testing"
+	"time"
 )
 
 func TestExecuteAndRunDispatch(t *testing.T) {
@@ -56,7 +57,9 @@ func TestCompleteHooks(t *testing.T) {
 	defer ln.Close()
 	portStr := strconv.Itoa(ln.Addr().(*net.TCPAddr).Port)
 
-	portArg := Complete(ctx, "port", []string{"list", ""}, 1)
+	portCtx, portCancel := context.WithTimeout(ctx, 5*time.Second)
+	defer portCancel()
+	portArg := Complete(portCtx, "port", []string{"list", ""}, 1)
 	if portArg.Directive != CompletionDirectiveDefault || len(portArg.Candidates) < 2 {
 		t.Fatalf("portArg = %+v", portArg)
 	}

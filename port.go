@@ -231,6 +231,7 @@ func printGroup(w io.Writer, label string, entries []PortEntry, c Palette) {
 }
 
 func cmdDocker(deps Deps) error {
+	deps = deps.withDefaults()
 	palette := deps.Colors()
 	if !HasDockerBinary() {
 		return exitErr(1, "Docker is not available or not running.")
@@ -294,6 +295,7 @@ func cmdDocker(deps Deps) error {
 }
 
 func cmdList(args []string, deps Deps) error {
+	deps = deps.withDefaults()
 	filter := ""
 	if len(args) > 0 {
 		filter = args[0]
@@ -331,6 +333,7 @@ func cmdList(args []string, deps Deps) error {
 }
 
 func cmdKillByPort(port string, deps Deps) error {
+	deps = deps.withDefaults()
 	if err := ValidatePort(port); err != nil {
 		return exitErr(1, "%s", err.Error())
 	}
@@ -480,6 +483,7 @@ func executeKillPlan(plan KillPlan, deps Deps) error {
 }
 
 func cmdKillInteractive(deps Deps) error {
+	deps = deps.withDefaults()
 	entries, err := CollectPorts()
 	if err != nil {
 		return wrapErr(1, err, "listing listening ports")
