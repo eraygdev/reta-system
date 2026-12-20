@@ -8,7 +8,7 @@ import (
 	libsystem "github.com/eraygdev/reta-system"
 )
 
-const version = "0.1.0"
+const version = "0.1.1"
 
 func printMainHelp() {
 	fmt.Println("reta-system — cross-platform ports and cleanup toolkit")
